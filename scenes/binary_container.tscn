@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b76v8tleskltv"]
 
+[ext_resource type="Texture2D" uid="uid://cplraklvrtvgn" path="res://graphics/UI Spritesheet.png" id="1_k30k6"]
+
 [node name="binary_container" type="Control" unique_id=1086540911]
 layout_mode = 3
 anchors_preset = 15
@@ -18,3 +20,4 @@ grow_vertical = 2
 
 [node name="bg_box" type="TextureRect" parent="MarginContainer" unique_id=673430117]
 layout_mode = 2
+texture = ExtResource("1_k30k6")
