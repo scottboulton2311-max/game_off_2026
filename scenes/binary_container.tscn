@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b76v8tleskltv"]
 
+[ext_resource type="Script" uid="uid://bkanc8c5rrbab" path="res://scripts/binary.gd" id="1_5lnm2"]
 [ext_resource type="Texture2D" uid="uid://cplraklvrtvgn" path="res://graphics/UI Spritesheet.png" id="1_k30k6"]
 
 [node name="binary_container" type="Control" unique_id=1086540911]
@@ -9,15 +10,104 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_5lnm2")
+bit_1 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_1")
+bit_2 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_2")
+bit_3 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_3")
+bit_4 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_4")
+bit_5 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_5")
+bit_6 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_6")
+bit_7 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_7")
+bit_8 = NodePath("base_box/binary_window/margin_container/grid/margin_container/digits_slider/bit_8")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=661510308]
+[node name="base_box" type="MarginContainer" parent="." unique_id=661510308]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_bottom = 50
 
-[node name="bg_box" type="TextureRect" parent="MarginContainer" unique_id=673430117]
+[node name="binary_window" type="NinePatchRect" parent="base_box" unique_id=1118217860]
+custom_minimum_size = Vector2(350, 150)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
 texture = ExtResource("1_k30k6")
+region_rect = Rect2(7, 14, 87, 72)
+patch_margin_left = 5
+patch_margin_top = 15
+patch_margin_right = 33
+patch_margin_bottom = 4
+
+[node name="margin_container" type="MarginContainer" parent="base_box/binary_window" unique_id=169174656]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 20
+
+[node name="grid" type="NinePatchRect" parent="base_box/binary_window/margin_container" unique_id=1415413734]
+custom_minimum_size = Vector2(298, 39)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("1_k30k6")
+region_rect = Rect2(115, 29, 298, 39)
+
+[node name="margin_container" type="MarginContainer" parent="base_box/binary_window/margin_container/grid" unique_id=1919416902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_right = 14
+
+[node name="digits_slider" type="HBoxContainer" parent="base_box/binary_window/margin_container/grid/margin_container" unique_id=1185075948]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="bit_8" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=1268557674]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "0"
+
+[node name="bit_7" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=953747517]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+
+[node name="bit_6" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=1265656079]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+
+[node name="bit_5" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=1613729369]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+
+[node name="bit_4" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=21938473]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+
+[node name="bit_3" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=358916411]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+
+[node name="bit_2" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=917421376]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+
+[node name="bit_1" type="Label" parent="base_box/binary_window/margin_container/grid/margin_container/digits_slider" unique_id=284860419]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"

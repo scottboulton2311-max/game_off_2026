@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://dicrnw4ubc7ar"]
 
+[ext_resource type="Texture2D" uid="uid://cplraklvrtvgn" path="res://graphics/UI Spritesheet.png" id="1_glms7"]
+[ext_resource type="PackedScene" uid="uid://b76v8tleskltv" path="res://scenes/binary_container.tscn" id="1_hwd4i"]
+[ext_resource type="Script" uid="uid://dbn7xn5nlas6m" path="res://scenes/game_manager.gd" id="1_udu3i"]
+
 [node name="game_manager" type="Control" unique_id=1744066451]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +11,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_udu3i")
+
+[node name="HUD" type="MarginContainer" parent="." unique_id=2127987600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="enemy_stats" type="NinePatchRect" parent="HUD" unique_id=1419341202]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("1_glms7")
+region_rect = Rect2(7, 14, 87, 72)
+patch_margin_left = 5
+patch_margin_top = 15
+patch_margin_right = 33
+patch_margin_bottom = 4
+
+[node name="player_stats" type="NinePatchRect" parent="HUD" unique_id=2034225766]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("1_glms7")
+region_rect = Rect2(7, 14, 87, 72)
+patch_margin_left = 5
+patch_margin_top = 15
+patch_margin_right = 33
+patch_margin_bottom = 4
+
+[node name="binary_container" parent="." unique_id=1086540911 instance=ExtResource("1_hwd4i")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
